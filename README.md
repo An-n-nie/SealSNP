@@ -49,7 +49,7 @@ SealSNP/
 
 The notebook uses a fixed random seed (`random_state=42`), so results should be reproducible.
 
-**Software:** Python 3.13 (Google Colab), Biopython 1.88, NumPy 2.4.6, pandas 2.2.3, matplotlib 3.10.0, scikit-learn 1.6.1
+**Software:** Python 3.13 (Google Colab), Biopython 1.88, NumPy 2.4.6, pandas 2.2.3, matplotlib 3.10.0, scikit-learn 1.6.1, seaborne 0.13.2
 
 ## Workflow summary
 
@@ -59,19 +59,20 @@ The notebook uses a fixed random seed (`random_state=42`), so results should be 
 4. **Label** each seal was matched to its corresponding colony and cohort using its ID prefix.
 5. **Explore** initial colony visualization was conducted with PCA.
 6. **Experiment 1:** classify the three colonies with a stratified 80/20 split, majority baseline, logistic regression, and random forest. Imputation and scaling happen inside scikit-learn pipelines, and hyperparameters are tuned by 5-fold stratified cross-validation on the training set.
-7. **Experiment 2:** cohort-held-out (group-aware) validation on Sable and Muskeget Islands (Gulf of St. Lawrence was excluded due to insufficient cohort amount). Imputation, scaling, and models used is similar to experiment 1. Hyperparameter tuning was done using a leave-one-out validation on the training set. 
+7. **Experiment 2:** cohort-held-out (group-aware) validation on Sable and Muskeget Islands (Gulf of St. Lawrence was excluded due to insufficient cohort amount). Imputation, scaling, and models used is similar to experiment 1. Hyperparameter tuning was done using a leave-one-out validation on the entire evaluation set for exploratory results. 
 
-Metrics: accuracy, balanced accuracy, macro-F1, per-class precision and recall, and confusion matrices.
+Metrics: accuracy, balanced accuracy, macro-F1, and confusion matrices.
 
 ## Status
 
 - [x] Parsing, quality control, encoding, labeling, PCA
 - [x] Experiment 1: colony classification
-- [ ] Experiment 2: cohort-held-out validation
-- [ ] Final report
+- [x] Experiment 2: cohort-held-out validation
+- [x] Final report
 
-# Preliminary results
+# Results
 **Experiment 1:** (held-out test set of 51 seals) tuned logistic regression reached accuracy 0.549 and balanced accuracy 0.372, against a naive baseline's balanced accuracy of 0.333 and a majority-class accuracy of about 0.61. Random forest matched the majority baseline so no real prediction was done beyond assigning guesses based on class distribution. In PCA, the three colonies overlap, which is consistent with the original finding of no strong colony structure.
+**Experiment 2** (leave-one-cohort-out validation) logistic regression reached accuracy 0.555 and balanced accuracy 0.403, against a naive baseline's balanced accuracy of 0.50 and majority-class baseline of 0.70. Random forest once again matched the majority baseline so not much prediction was done. The exploratory tuning trial lowered logistic regression's overall balanced accuracy and increased its accuracy for seals from Muskeget Island at the expense of accurate predictions for Sable Island seals.
 
 ## AI usage
 

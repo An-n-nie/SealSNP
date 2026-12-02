@@ -72,6 +72,7 @@ Metrics: accuracy, balanced accuracy, macro-F1, and confusion matrices.
 
 # Results
 **Experiment 1:** (held-out test set of 51 seals) tuned logistic regression reached accuracy 0.549 and balanced accuracy 0.372, against a naive baseline's balanced accuracy of 0.333 and a majority-class accuracy of about 0.61. Random forest matched the majority baseline so no real prediction was done beyond assigning guesses based on class distribution. In PCA, the three colonies overlap, which is consistent with the original finding of no strong colony structure.
+
 **Experiment 2** (leave-one-cohort-out validation) logistic regression reached accuracy 0.555 and balanced accuracy 0.403, against a naive baseline's balanced accuracy of 0.50 and majority-class baseline of 0.70. Random forest once again matched the majority baseline so not much prediction was done. The exploratory tuning trial lowered logistic regression's overall balanced accuracy and increased its accuracy for seals from Muskeget Island at the expense of accurate predictions for Sable Island seals.
 
 ## AI usage
